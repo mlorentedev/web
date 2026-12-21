@@ -5,7 +5,7 @@
 # copies only the one-line result, and COPY is cached by content, so the
 # install-deps layer reruns when Playwright's version moves, not on every
 # lockfile edit.
-FROM --platform=$BUILDPLATFORM node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS playwright-version
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS playwright-version
 COPY site/package-lock.json /tmp/package-lock.json
 RUN node -p "require('/tmp/package-lock.json').packages['node_modules/playwright'].version" \
       > /playwright-version \
@@ -31,7 +31,7 @@ RUN node -p "require('/tmp/package-lock.json').packages['node_modules/playwright
 # different files (36 of 116, measured on sha-641b26a). Without them the stage
 # runs once and both platforms copy the same dist/ — which the release workflow
 # asserts before testing it (#376).
-FROM --platform=$BUILDPLATFORM node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS build
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS build
 
 # Site settings are source, in site/src/data/site.ts: no build argument
 # configures the site. The one ARG, SITE_COMMIT, is declared next to the build
